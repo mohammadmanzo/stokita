@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>stoKita</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4 d-inline-flex align-items-center gap-2" href="#">
+        
+        <span>sto<span class="text-success">Kita</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+          <li class="nav-item"><a class="nav-link" href="#fitur">Keunggulan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#katalog">Demo Stok</a></li>
+          <li class="nav-item"><a class="nav-link" href="#harga">Harga Paket</a></li>
+          <li class="nav-item">
+            <a class="btn btn-success btn-sm fw-semibold px-3" href="#cta">Konsultasi / Pesan</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. HERO SECTION -->
+  <header class="hero-section text-center">
+    <div class="container">
+      <span class="badge bg-warning text-dark fw-semibold mb-3 px-3 py-2 rounded-pill">
+        Solusi Digital Gudang & UMKM Kuliner
+      </span>
+      <h1 class="display-5 fw-bold mb-3">
+        Pantau Stok, Tahu Sebelum Barang Habis & Mendekati EXP!
+      </h1>
+      <p class="lead mx-auto mb-4 hero-subtitle">
+        <strong>stoKita</strong> membantu pemilik UMKM kuliner, toko bahan kue, dan kelontong memantau sisa stok secara <em>real-time</em> sekaligus memberi notifikasi otomatis sebelum bahan baku kedaluwarsa.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="#katalog" class="btn btn-light btn-lg fw-bold text-success px-4">Coba Simulasi Stok</a>
+        <a href="https://wa.me/6281288874973?text=Halo%20stoKita,%20Saya%20tertarik%20pesan%20website%20stok%20untuk%20gudang%20saya" 
+           target="_blank" class="btn btn-outline-light btn-lg fw-semibold px-4">
+          Konsultasi / Pesan Sekarang
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. FEATURES & BENEFITS SECTION -->
+  <section id="fitur" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Mengapa Beralih dari Buku Manual ke stoKita?</h2>
+        <p class="text-muted">Dirancang khusus untuk mencegah produksi macet dan kerugian bahan kedaluwarsa</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card feature-card h-100 p-4">
+            <div class="fs-1 mb-2">⏰</div>
+            <h5 class="fw-bold">Notifikasi Bahan Mendekati EXP (USP)</h5>
+            <p class="text-muted mb-0">
+              Peringatan otomatis berdasarkan tanggal kedaluwarsa yang diinput agar bahan yang mendekati EXP atau lewat masa pakai mudah dipantau.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card feature-card h-100 p-4">
+            <div class="fs-1 mb-2">🚦</div>
+            <h5 class="fw-bold">Indikator Stok Menipis Otomatis</h5>
+            <p class="text-muted mb-0">
+              Status barang berubah warna otomatis: <strong>AMAN</strong> (Hijau), <strong>HAMPIR HABIS</strong> (Kuning), dan <strong>HABIS</strong> (Merah) lengkap dengan banner peringatan di atas tabel.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card feature-card h-100 p-4">
+            <div class="fs-1 mb-2">🗂️</div>
+            <h5 class="fw-bold">Kelola Bahan & Kode Otomatis</h5>
+            <p class="text-muted mb-0">
+              Tambah, edit, catat barang masuk/keluar, cari, filter kategori, dan hapus bahan dengan nomor kode <strong>BHN</strong>, <strong>BMB</strong>, dan <strong>KMS</strong> yang otomatis berurutan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 & 4. KATALOG, TABEL STOK & SISTEM PERINGATAN -->
+  <section id="katalog" class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+        <div>
+          <h2 class="fw-bold mb-1">Katalog & Analisis Stok Gudang (Live Demo)</h2>
+          <p class="text-muted mb-0">Klik <strong>Edit</strong> untuk catat barang masuk/keluar atau ubah data bahan, hapus bahan (kode otomatis rapi), atau tambah bahan baru.</p>
+        </div>
+        <div>
+          <button type="button" class="btn btn-success fw-semibold px-3" onclick="bukaModalTambahBahan()">
+            + Tambah Bahan
+          </button>
+        </div>
+      </div>
+
+      <!-- BANNER RINGKASAN PERINGATAN -->
+      <div id="alertBanner" class="alert alert-danger d-flex flex-column flex-md-row justify-content-between align-items-md-center fw-semibold shadow-sm" role="alert">
+        <span id="alertText">Memuat status stok...</span>
+        <span id="expAlertText" class="badge bg-info text-dark exp-alert-badge mt-2 mt-md-0"></span>
+      </div>
+
+      <!-- PENCARIAN & FILTER KATEGORI -->
+      <div class="row g-2 mb-3">
+        <div class="col-md-8">
+          <input type="text" id="searchInput" class="form-control" placeholder="🔍 Cari nama barang atau kode (misal: Tepung, BHN-001)..." onkeyup="renderTable()" />
+        </div>
+        <div class="col-md-4">
+          <select id="categoryFilter" class="form-select" onchange="renderTable()">
+            <option value="ALL">Semua Kategori</option>
+            <option value="Bahan Baku">Bahan Baku</option>
+            <option value="Bahan Tambahan">Bahan Tambahan</option>
+            <option value="Kemasan">Kemasan</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- TABEL STOK -->
+      <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>No</th>
+              <th>Kode</th>
+              <th>Nama Barang</th>
+              <th>Kategori</th>
+              <th class="text-center">Stok Saat Ini</th>
+              <th>Satuan</th>
+              <th class="text-center">Stok Min.</th>
+              <th>Tanggal EXP & Hitung Mundur</th>
+              <th>Status Stok</th>
+              <th class="text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="stockTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL 1: TAMBAH BAHAN BARU -->
+  <div class="modal fade" id="modalTambahBahan" tabindex="-1" aria-labelledby="modalTambahBahanLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title fw-bold" id="modalTambahBahanLabel">➕ Tambah Bahan Baru</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="formTambahBahan" onsubmit="simpanTambahBahan(event)">
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">1. Pilih Tipe Kode</label>
+                <select id="tambahPrefix" class="form-select fw-semibold" onchange="perbaruiKodeOtomatis()" required>
+                  <option value="BHN">BHN (Bahan Baku)</option>
+                  <option value="BMB">BMB (Bahan Tambahan)</option>
+                  <option value="KMS">KMS (Kemasan)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Kode Barang (Terkunci)</label>
+                <input type="text" id="tambahKode" class="form-control fw-bold locked-code" readonly disabled tabindex="-1" aria-disabled="true" required />
+                <div class="form-text">Otomatis menyesuaikan urutan tipe kode.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Nama Bahan / Barang</label>
+                <input type="text" id="tambahNama" class="form-control" placeholder="Contoh: Susu Bubuk Full Cream" required />
+              </div>
+              <div class="col-md-4 d-flex flex-column justify-content-between">
+                <label class="form-label fw-semibold">Stok Awal</label>
+                <input type="number" id="tambahStok" class="form-control" min="0" value="10" required />
+              </div>
+              <div class="col-md-4 d-flex flex-column justify-content-between">
+                <label class="form-label fw-semibold">Satuan</label>
+                <input type="text" id="tambahSatuan" class="form-control" placeholder="kg / liter / pcs" required />
+              </div>
+              <div class="col-md-4 d-flex flex-column justify-content-between">
+                <label class="form-label fw-semibold">Stok Min.</label>
+                <input type="number" id="tambahMin" class="form-control" min="1" value="5" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Tanggal Kedaluwarsa (EXP)</label>
+                <input type="date" id="tambahExpTanggal" class="form-control" required />
+                <div class="form-text">Sistem otomatis menghitung mundur sisa hari dari tanggal hari ini (peringatan jika 7 hari atau kurang).</div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-success fw-semibold px-4">Simpan Bahan Baru</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: EDIT BAHAN TERPISAH -->
+  <div class="modal fade" id="modalEditBahan" tabindex="-1" aria-labelledby="modalEditBahanLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title fw-bold" id="modalEditBahanLabel">✏️ Edit Data & Stok Bahan</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="formEditBahan" onsubmit="simpanEditBahan(event)">
+          <input type="hidden" id="editIndex" />
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-5">
+                <label class="form-label fw-semibold">Kode Barang (Terkunci)</label>
+                <input type="text" id="editKode" class="form-control fw-bold locked-code" readonly disabled tabindex="-1" aria-disabled="true" required />
+              </div>
+              <div class="col-md-7">
+                <label class="form-label fw-semibold">Kategori (Terkunci)</label>
+                <input type="text" id="editKategori" class="form-control fw-semibold locked-code" readonly disabled tabindex="-1" aria-disabled="true" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Nama Bahan / Barang</label>
+                <input type="text" id="editNama" class="form-control" required />
+              </div>
+              <div class="col-md-4 d-flex flex-column justify-content-between">
+                <label class="form-label fw-semibold">Stok (Terkunci)</label>
+                <input type="number" id="editStok" class="form-control fw-bold locked-code" readonly disabled tabindex="-1" aria-disabled="true" required />
+              </div>
+              <div class="col-md-4 d-flex flex-column justify-content-between">
+                <label class="form-label fw-semibold">Satuan</label>
+                <input type="text" id="editSatuan" class="form-control" required />
+              </div>
+              <div class="col-md-4 d-flex flex-column justify-content-between">
+                <label class="form-label fw-semibold">Stok Min.</label>
+                <input type="number" id="editMin" class="form-control" min="1" required />
+              </div>
+              <div class="col-12">
+                <div class="p-3 bg-light border rounded-3">
+                  <label for="editJumlahTrx" class="form-label fw-semibold mb-2">Transaksi Barang Masuk / Keluar</label>
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <input type="number" id="editJumlahTrx" class="form-control form-control-sm text-center fw-semibold" style="width: 90px;" min="0" value="0" />
+                    <button type="button" class="btn btn-sm btn-success fw-semibold" onclick="terapkanTransaksiDiModal('MASUK')">+ Masuk</button>
+                    <button type="button" class="btn btn-sm btn-warning text-dark fw-semibold" onclick="terapkanTransaksiDiModal('KELUAR')">- Keluar</button>
+                  </div>
+                  <div class="form-text mb-0">Isi jumlah lalu klik <strong>+ Masuk</strong> atau <strong>- Keluar</strong> untuk memperbarui <strong>Stok (Terkunci)</strong> secara otomatis.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Tanggal Kedaluwarsa (EXP)</label>
+                <input type="date" id="editExpTanggal" class="form-control" required />
+                <div class="form-text">Sisa hari dihitung otomatis dari tanggal yang dipilih.</div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary fw-semibold px-4">Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. PRICING SECTION -->
+  <section id="harga" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Investasi Hemat untuk Keamanan Stok Usaha Anda</h2>
+        <p class="text-muted">Jauh lebih hemat dibanding kerugian Rp 1.500.000/bulan akibat bahan kedaluwarsa & gagal produksi</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <div class="card border-success shadow-lg rounded-4 overflow-hidden">
+            <div class="card-header bg-success text-white text-center py-3">
+              <h5 class="mb-0 fw-bold">PAKET UMKM SIAP PAKAI</h5>
+            </div>
+            <div class="card-body p-4 text-center">
+              <div class="display-5 fw-bold text-dark my-2">Rp 1.020.000</div>
+              <p class="text-muted fw-semibold">Sekali Bayar (Tanpa Biaya Bulanan)</p>
+              <hr />
+              <ul class="list-unstyled text-start d-inline-block mx-auto mb-4">
+                <li class="mb-2">✅ Website Katalog & Stok Custom Nama Usaha</li>
+                <li class="mb-2">✅ Sistem Peringatan Stok Menipis & Mendekati EXP</li>
+                <li class="mb-2">✅ Kelola Data Bahan & Penomoran Kode Otomatis</li>
+                <li class="mb-2">✅ <strong>Bonus:</strong> Pelatihan Penggunaan Sampai Bisa</li>
+              </ul>
+              <div id="cta" class="d-grid gap-2">
+                <a href="https://wa.me/6281288874973?text=Halo%20stoKita,%20Saya%20tertarik%20pesan%20website%20stok%20untuk%20gudang%20saya" 
+                   target="_blank" class="btn btn-success btn-lg fw-bold">
+                  Konsultasi / Pesan Sekarang (WhatsApp)
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3">
+    <div class="container">
+      <small>&copy; 2026 <strong>stoKita</strong> — Proyek Integrasi KIK XII PPLG 2 (Mohammad Manzo Octavio)</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const URUTAN_PREFIX = ["BHN", "BMB", "KMS"];
+
+    function tanggalDariHariKeDepan(jumlahHari) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + jumlahHari);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function hitungSisaHariExp(tanggalExpStr) {
+      if (!tanggalExpStr) return 999;
+      const [y, m, d] = tanggalExpStr.split("-").map(Number);
+      const target = new Date(y, m - 1, d);
+      target.setHours(0, 0, 0, 0);
+
+      const sekarang = new Date();
+      sekarang.setHours(0, 0, 0, 0);
+
+      const selisihMs = target.getTime() - sekarang.getTime();
+      return Math.ceil(selisihMs / (1000 * 60 * 60 * 24));
+    }
+
+    const initialData = [
+      { kode: "BHN-001", nama: "Tepung Terigu", kategori: "Bahan Baku", stok: 8, satuan: "kg", min: 20, expTanggal: tanggalDariHariKeDepan(45) },
+      { kode: "BHN-002", nama: "Gula Pasir", kategori: "Bahan Baku", stok: 35, satuan: "kg", min: 15, expTanggal: tanggalDariHariKeDepan(120) },
+      { kode: "BHN-003", nama: "Minyak Goreng", kategori: "Bahan Baku", stok: 0, satuan: "liter", min: 10, expTanggal: tanggalDariHariKeDepan(90) },
+      { kode: "BHN-004", nama: "Mentega / Margarin", kategori: "Bahan Baku", stok: 6, satuan: "kg", min: 10, expTanggal: tanggalDariHariKeDepan(5) },
+      { kode: "BHN-005", nama: "Telur Ayam", kategori: "Bahan Baku", stok: 25, satuan: "kg", min: 10, expTanggal: tanggalDariHariKeDepan(4) },
+      { kode: "BMB-001", nama: "Cokelat Bubuk", kategori: "Bahan Tambahan", stok: 3, satuan: "kg", min: 5, expTanggal: tanggalDariHariKeDepan(60) },
+      { kode: "BMB-002", nama: "Ragi Instan", kategori: "Bahan Tambahan", stok: 12, satuan: "bungkus", min: 5, expTanggal: tanggalDariHariKeDepan(6) },
+      { kode: "KMS-001", nama: "Dus Kemasan Kue", kategori: "Kemasan", stok: 0, satuan: "pack", min: 15, expTanggal: tanggalDariHariKeDepan(365) }
+    ];
+
+    let barangList = JSON.parse(JSON.stringify(initialData));
+
+    function getKategoriDariPrefix(prefix) {
+      if (prefix === "BHN") return "Bahan Baku";
+      if (prefix === "BMB") return "Bahan Tambahan";
+      if (prefix === "KMS") return "Kemasan";
+      return "Bahan Baku";
+    }
+
+    function ekstrakPrefix(item) {
+      const match = String(item?.kode || "").toUpperCase().match(/^(BHN|BMB|KMS)/);
+      if (match) return match[1];
+      if (item?.kategori === "Bahan Tambahan") return "BMB";
+      if (item?.kategori === "Kemasan") return "KMS";
+      return "BHN";
+    }
+
+    function urutkanDanRapikanKode(itemAcuan = null) {
+      const grup = { BHN: [], BMB: [], KMS: [] };
+
+      barangList.forEach(item => {
+        const prefix = ekstrakPrefix(item);
+        item.kategori = getKategoriDariPrefix(prefix);
+        grup[prefix].push(item);
+      });
+
+      const hasil = [];
+      let kodeAcuanBaru = "";
+
+      URUTAN_PREFIX.forEach(prefix => {
+        grup[prefix].forEach((item, idx) => {
+          const kodeBaru = `${prefix}-${String(idx + 1).padStart(3, "0")}`;
+          item.kode = kodeBaru;
+          hasil.push(item);
+          if (itemAcuan && item === itemAcuan) {
+            kodeAcuanBaru = kodeBaru;
+          }
+        });
+      });
+
+      barangList = hasil;
+      return kodeAcuanBaru;
+    }
+
+    function generateKodeBerikutnya(prefix) {
+      const cleanPrefix = URUTAN_PREFIX.includes(String(prefix).toUpperCase())
+        ? String(prefix).toUpperCase()
+        : "BHN";
+      const jumlahSekarang = barangList.filter(item => ekstrakPrefix(item) === cleanPrefix).length;
+      return `${cleanPrefix}-${String(jumlahSekarang + 1).padStart(3, "0")}`;
+    }
+
+    function perbaruiKodeOtomatis() {
+      const prefix = document.getElementById("tambahPrefix").value;
+      document.getElementById("tambahKode").value = generateKodeBerikutnya(prefix);
+    }
+
+    function bukaModalTambahBahan() {
+      document.getElementById("formTambahBahan").reset();
+      document.getElementById("tambahPrefix").value = "BHN";
+      document.getElementById("tambahExpTanggal").value = tanggalDariHariKeDepan(30);
+      perbaruiKodeOtomatis();
+      const modalEl = document.getElementById("modalTambahBahan");
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+
+    function simpanTambahBahan(event) {
+      event.preventDefault();
+
+      const prefix = document.getElementById("tambahPrefix").value;
+      const kategori = getKategoriDariPrefix(prefix);
+      const nama = document.getElementById("tambahNama").value.trim();
+      const stok = parseInt(document.getElementById("tambahStok").value, 10) || 0;
+      const satuan = document.getElementById("tambahSatuan").value.trim();
+      const min = parseInt(document.getElementById("tambahMin").value, 10) || 1;
+      const expTanggal = document.getElementById("tambahExpTanggal").value || tanggalDariHariKeDepan(30);
+
+      const itemBaru = {
+        kode: `${prefix}-000`,
+        nama,
+        kategori,
+        stok: Math.max(0, stok),
+        satuan,
+        min: Math.max(1, min),
+        expTanggal
+      };
+
+      barangList.push(itemBaru);
+      urutkanDanRapikanKode(itemBaru);
+
+      const modalEl = document.getElementById("modalTambahBahan");
+      const modalInstance = bootstrap.Modal.getInstance(modalEl);
+      if (modalInstance) modalInstance.hide();
+
+      renderTable();
+    }
+
+    function bukaModalEditBahan(index) {
+      const item = barangList[index];
+      if (!item) return;
+
+      document.getElementById("editIndex").value = index;
+      document.getElementById("editKode").value = item.kode;
+      document.getElementById("editKategori").value = item.kategori;
+      document.getElementById("editNama").value = item.nama;
+      document.getElementById("editStok").value = item.stok;
+      document.getElementById("editSatuan").value = item.satuan;
+      document.getElementById("editMin").value = item.min;
+      document.getElementById("editJumlahTrx").value = 0;
+      document.getElementById("editExpTanggal").value = item.expTanggal || tanggalDariHariKeDepan(30);
+
+      const modalEl = document.getElementById("modalEditBahan");
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+
+    function terapkanTransaksiDiModal(tipe) {
+      const stokEl = document.getElementById("editStok");
+      const jumlahEl = document.getElementById("editJumlahTrx");
+      const satuan = document.getElementById("editSatuan").value.trim() || "unit";
+
+      const stokSekarang = parseInt(stokEl.value, 10) || 0;
+      const jumlah = parseInt(jumlahEl.value, 10) || 0;
+
+      if (jumlah <= 0) {
+        alert("Masukkan jumlah masuk/keluar lebih dari 0 terlebih dahulu.");
+        jumlahEl.focus();
+        return;
+      }
+
+      if (tipe === "MASUK") {
+        stokEl.value = stokSekarang + jumlah;
+      } else if (tipe === "KELUAR") {
+        if (jumlah > stokSekarang) {
+          alert(`Stok keluar (${jumlah} ${satuan}) melebihi stok saat ini (${stokSekarang} ${satuan}).`);
+          return;
+        }
+        stokEl.value = stokSekarang - jumlah;
+      }
+
+      jumlahEl.value = 0;
+    }
+
+    function simpanEditBahan(event) {
+      event.preventDefault();
+
+      const idx = parseInt(document.getElementById("editIndex").value, 10);
+      if (isNaN(idx) || !barangList[idx]) return;
+
+      const jumlahSisaDiInput = parseInt(document.getElementById("editJumlahTrx").value, 10) || 0;
+      if (jumlahSisaDiInput > 0) {
+        alert("Ada jumlah transaksi yang belum diterapkan. Klik '+ Masuk' atau '- Keluar' terlebih dahulu, atau kembalikan ke 0.");
+        document.getElementById("editJumlahTrx").focus();
+        return;
+      }
+
+      barangList[idx].nama = document.getElementById("editNama").value.trim();
+      barangList[idx].stok = Math.max(0, parseInt(document.getElementById("editStok").value, 10) || 0);
+      barangList[idx].satuan = document.getElementById("editSatuan").value.trim();
+      barangList[idx].min = Math.max(1, parseInt(document.getElementById("editMin").value, 10) || 1);
+      barangList[idx].expTanggal = document.getElementById("editExpTanggal").value || barangList[idx].expTanggal;
+
+      const modalEl = document.getElementById("modalEditBahan");
+      const modalInstance = bootstrap.Modal.getInstance(modalEl);
+      if (modalInstance) modalInstance.hide();
+
+      renderTable();
+    }
+
+    function hapusBahan(index) {
+      const item = barangList[index];
+      if (!item) return;
+
+      if (confirm(`Hapus "${item.nama}" (${item.kode}) dari daftar stok?`)) {
+        barangList.splice(index, 1);
+        urutkanDanRapikanKode();
+        renderTable();
+      }
+    }
+
+    function cekStatus(b) {
+      if (b.stok <= 0) return "HABIS";
+      if (b.stok <= b.min) return "HAMPIR HABIS";
+      return "AMAN";
+    }
+
+    function renderTable() {
+      urutkanDanRapikanKode();
+      const tbody = document.getElementById("stockTableBody");
+      const keyword = document.getElementById("searchInput").value.toLowerCase();
+      const kategori = document.getElementById("categoryFilter").value;
+
+      const perluRestok = barangList.filter(b => cekStatus(b) !== "AMAN");
+      const mendekatiExp = barangList.filter(b => {
+        const sisa = hitungSisaHariExp(b.expTanggal);
+        return sisa <= 7 && b.stok > 0;
+      });
+
+      const alertBanner = document.getElementById("alertBanner");
+      const alertText = document.getElementById("alertText");
+      const expAlertText = document.getElementById("expAlertText");
+
+      if (perluRestok.length > 0) {
+        alertBanner.className = "alert alert-danger d-flex flex-column flex-md-row justify-content-between align-items-md-center fw-semibold shadow-sm";
+        alertText.innerHTML = `⚠️ Perhatian: <strong>${perluRestok.length} barang</strong> hampir habis / habis, segera restok!`;
+      } else {
+        alertBanner.className = "alert alert-success d-flex flex-column flex-md-row justify-content-between align-items-md-center fw-semibold shadow-sm";
+        alertText.innerHTML = `✅ Semua stok barang dalam kondisi AMAN.`;
+      }
+
+      expAlertText.innerHTML = mendekatiExp.length > 0
+        ? `⏳ Peringatan EXP: ${mendekatiExp.length} barang mendekati/lewat kedaluwarsa (7 hari atau kurang)`
+        : `✅ Tidak ada barang mendekati EXP`;
+
+      tbody.innerHTML = "";
+      let nomorTampil = 1;
+
+      barangList.forEach((b, idx) => {
+        const cocokNama = b.nama.toLowerCase().includes(keyword) || b.kode.toLowerCase().includes(keyword);
+        const cocokKategori = kategori === "ALL" || b.kategori === kategori;
+
+        if (!cocokNama || !cocokKategori) return;
+
+        const status = cekStatus(b);
+        let badgeClass = "badge-aman";
+        if (status === "HAMPIR HABIS") badgeClass = "badge-hampir";
+        if (status === "HABIS") badgeClass = "badge-habis";
+
+        const sisaHari = hitungSisaHariExp(b.expTanggal);
+        let expInfoHtml = "";
+        if (sisaHari < 0) {
+          expInfoHtml = `<div><span class="badge badge-expired">❌ Lewat ${Math.abs(sisaHari)} hari</span></div><div class="text-muted small">${b.expTanggal}</div>`;
+        } else if (sisaHari === 0) {
+          expInfoHtml = `<div><span class="badge badge-expired">⚠️ EXP Hari Ini!</span></div><div class="text-muted small">${b.expTanggal}</div>`;
+        } else if (sisaHari <= 7) {
+          expInfoHtml = `<div><span class="badge badge-exp">⏳ Sisa ${sisaHari} hari</span></div><div class="text-muted small">${b.expTanggal}</div>`;
+        } else {
+          expInfoHtml = `<div class="fw-semibold small">Sisa ${sisaHari} hari</div><div class="text-muted small">${b.expTanggal}</div>`;
+        }
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${nomorTampil++}</td>
+            <td class="fw-semibold text-secondary">${b.kode}</td>
+            <td class="fw-bold">${b.nama}</td>
+            <td><span class="badge bg-light text-dark border">${b.kategori}</span></td>
+            <td class="text-center">
+              <input type="number" class="form-control form-control-sm stock-input mx-auto locked-code"
+                     value="${b.stok}" readonly disabled tabindex="-1" aria-disabled="true" />
+            </td>
+            <td>${b.satuan}</td>
+            <td class="text-center">${b.min}</td>
+            <td>${expInfoHtml}</td>
+            <td><span class="badge ${badgeClass} px-2 py-1">${status}</span></td>
+            <td class="text-center">
+              <div class="d-flex justify-content-center gap-1 flex-wrap">
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="bukaModalEditBahan(${idx})">Edit</button>
+                <button type="button" class="btn btn-sm btn-outline-danger" onclick="hapusBahan(${idx})">Hapus</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>

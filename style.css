@@ -1,0 +1,91 @@
+:root {
+  --primary: #198754;
+  --dark: #14532d;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: #f8fafc;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.brand-logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #14532d 0%, #198754 100%);
+  color: white;
+  padding: 4.5rem 0;
+}
+
+.hero-subtitle {
+  max-width: 720px;
+  opacity: 0.92;
+}
+
+.badge-aman {
+  background-color: #d1e7dd;
+  color: #0f5132;
+  border: 1px solid #badbcc;
+}
+
+.badge-hampir {
+  background-color: #fff3cd;
+  color: #664d03;
+  border: 1px solid #ffecb5;
+}
+
+.badge-habis {
+  background-color: #f8d7da;
+  color: #842029;
+  border: 1px solid #f5c2c7;
+}
+
+.badge-exp {
+  background-color: #cff4fc;
+  color: #055160;
+  border: 1px solid #b6effb;
+}
+
+.badge-expired {
+  background-color: #f8d7da;
+  color: #842029;
+  border: 1px solid #f5c2c7;
+}
+
+.exp-alert-badge {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.35;
+}
+
+.stock-input {
+  width: 80px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.locked-code {
+  background-color: #e9ecef;
+  color: #495057;
+  cursor: not-allowed;
+  pointer-events: none;
+  user-select: none;
+}
+
+.feature-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+}
